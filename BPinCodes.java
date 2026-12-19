@@ -6,49 +6,49 @@ import java.util.*;
  */
 public class BPinCodes {
 
-    public static void main(String[] args) throws IOException {
-        FastReader fr = new FastReader();
-        StringBuilder out = new StringBuilder();
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
 
-        int t = fr.nextInt();
+        int t = sc.nextInt();
 
         while (t-- > 0) {
-            int n = fr.nextInt();
+            int n = sc.nextInt();
 
             String[] A = new String[n];
-            HashSet<String> set = new HashSet<>();
+            Set<String> set = new HashSet<>();
+
+            for (int i = 0; i < n; i++) {
+                A[i] = sc.next();
+                set.add(A[i]);
+            }
 
             int ans = 0;
 
             for (int i = 0; i < n; i++) {
-                A[i] = fr.next();
-
-                if (set.contains(A[i])) {
-                    ans++;
+                if (Collections.frequency(Arrays.asList(A), A[i]) > 1) {
+                    String s = A[i];
 
                     for (int j = 0; j < 10; j++) {
-                        String temp = A[i].substring(0, 3) + j;
+                        String temp = s.substring(0, 3) + j;
 
                         if (!set.contains(temp)) {
+                            set.add(temp);
                             A[i] = temp;
+                            ans++;
                             break;
                         }
                     }
                 }
-
-                set.add(A[i]);
             }
 
-            out.append(ans + "\n");
+            System.out.println(ans);
 
             for (String s : A) {
-                out.append(s + "\n");
+                System.out.println(s);
             }
         }
-
-        System.out.println(out);
-
     }
+
 }
 
 class FastReader {
@@ -69,7 +69,8 @@ class FastReader {
     int nextInt() throws IOException {
         int c;
         while ((c = read()) <= ' ') {
-            if (c == -1) return -1;
+            if (c == -1)
+                return -1;
         }
         int sign = 1;
         if (c == '-') {
@@ -87,7 +88,8 @@ class FastReader {
     long nextLong() throws IOException {
         int c;
         while ((c = read()) <= ' ') {
-            if (c == -1) return -1;
+            if (c == -1)
+                return -1;
         }
         int sign = 1;
         if (c == '-') {
@@ -105,7 +107,8 @@ class FastReader {
     String next() throws IOException {
         int c;
         while ((c = read()) <= ' ') {
-            if (c == -1) return null;
+            if (c == -1)
+                return null;
         }
         StringBuilder sb = new StringBuilder();
         while (c > ' ') {
@@ -115,11 +118,11 @@ class FastReader {
         return sb.toString();
     }
 
-
     double nextDouble() throws IOException {
         int c;
         while ((c = read()) <= ' ') {
-            if (c == -1) return -1;
+            if (c == -1)
+                return -1;
         }
         int sign = 1;
         if (c == '-') {
